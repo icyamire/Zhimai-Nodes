@@ -1,0 +1,19 @@
+node("sequence", "推理链", "用单调有界定理判断收敛")
+course("高等数学")
+text("已知一个实数数列单调递增且有上界，判断它是否收敛。")
+
+node("hypotheses", "大步骤", "已知条件")
+under("sequence")
+assume("数列为实数数列")
+assume("数列单调递增")
+assume("数列有上界")
+
+node("monotone", "知识点", "单调有界定理")
+under("sequence")
+text("这里将课程定理作为已知规则使用。")
+rule("数列收敛", "数列为实数数列", "数列单调递增", "数列有上界")
+
+node("conclusion", "论点", "逐项检查条件")
+under("sequence")
+derive("数列收敛")
+check("数列收敛")

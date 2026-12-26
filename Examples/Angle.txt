@@ -1,0 +1,56 @@
+node("ex-example-angle", "例题", "求两个向量的夹角")
+course("线性代数")
+course("高等数学")
+text("给定实向量 u = (1, 2)，v = (2, 1)。求它们夹角的余弦值，并判断夹角是锐角还是钝角。")
+use("chain-cos", "余弦相似度的取值范围")
+answer("cos θ = 4/5，夹角是锐角。")
+
+node("730b9338-7111-4717-a269-9d385bf561cc", "计算", "题目参数")
+under("ex-example-angle")
+text("修改参数会联动重算，参考答案保留原题结果。")
+let u1 = 1
+let u2 = 2
+let v1 = 2
+let v2 = 1
+
+node("b33fbd8e-7930-4f9c-81cf-1ddbdeae6459", "子步骤", "1 · 向量内积")
+under("ex-example-angle")
+course("线性代数")
+text("把对应分量相乘后相加，得到内积。")
+formula("uᵀv = 1 × 2 + 2 × 1 = 4")
+use("point-dot", "向量内积")
+
+node("e37ed324-dda4-4031-8afa-c878c481207d", "计算", "数值代入")
+under("b33fbd8e-7930-4f9c-81cf-1ddbdeae6459")
+formula("uᵀv = 1 × 2 + 2 × 1 = 4")
+let dot = swift.dot(u1,u2,v1,v2)
+
+node("dcec2ef4-3ed2-4cfb-a044-20ca40e1aa3e", "子步骤", "2 · 欧氏范数")
+under("ex-example-angle")
+course("线性代数")
+text("分别计算两个非零向量的长度。")
+formula("‖u‖₂ = √5，‖v‖₂ = √5")
+use("point-norm", "欧氏范数")
+
+node("49a2e38c-462e-4ef8-aa27-a4ca05bc2aa2", "计算", "数值代入")
+under("dcec2ef4-3ed2-4cfb-a044-20ca40e1aa3e")
+formula("‖u‖₂ = √5，‖v‖₂ = √5")
+let nu = swift.norm(u1,u2)
+let nv = swift.norm(v1,v2)
+assume(nu > 0)
+assume(nv > 0)
+
+node("0988d1b3-743c-473b-a1c4-c75067f917b4", "子步骤", "3 · 柯西–施瓦茨不等式")
+under("ex-example-angle")
+course("线性代数")
+course("高等数学")
+text("将内积除以两个长度的乘积。由柯西–施瓦茨不等式，所得数的绝对值不超过 1。这里结果在 0 与 1 之间。")
+formula("cos θ = 4 / (√5 × √5) = 4/5")
+use("point-cs", "柯西–施瓦茨不等式")
+
+node("7ba2f05a-e610-4181-9116-f4edaee1c3fb", "计算", "数值代入")
+under("0988d1b3-743c-473b-a1c4-c75067f917b4")
+formula("cos θ = 4 / (√5 × √5) = 4/5")
+let similarity = dot/(nu*nv)
+check(swift.abs(similarity) <= 1 + 1e-12)
+let angle = swift.degrees(swift.acos(swift.min(1,swift.max(-1,similarity))))
